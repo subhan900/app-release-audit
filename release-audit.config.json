@@ -1,0 +1,22 @@
+{
+  "$schema": "./release-audit.schema.json",
+  "failOn": "error",
+  "assetLimitBytes": 1500000,
+  "exclude": [
+    ".git/**",
+    "node_modules/**",
+    "dist/**",
+    "build/**",
+    "coverage/**",
+    ".dart_tool/**",
+    "test/fixtures/**"
+  ],
+  "ignore": [
+    {
+      "rule": "security/local-endpoint",
+      "path": "src/rules/security.ts",
+      "reason": "The rule implementation contains the literal it is designed to detect",
+      "expires": "2027-08-10"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/subhan900/app-release-audit/main/release-audit.schema.json",
+  "title": "App Release Audit configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "failOn": {
+      "enum": ["info", "warning", "error", "never"],
+      "default": "error"
+    },
+    "assetLimitBytes": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 1500000
+    },
+    "exclude": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "ignore": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          { "type": "string", "minLength": 1 },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["rule", "reason", "expires"],
+            "properties": {
+              "rule": { "type": "string", "minLength": 1 },
+              "path": { "type": "string", "minLength": 1 },
+              "reason": { "type": "string", "minLength": 1 },
+              "expires": { "type": "string", "format": "date" }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "vite-risky",
+  "version": "dev",
+  "private": true,
+  "scripts": {
+    "dev": "vite"
+  },
+  "devDependencies": {
+    "vite": "latest"
+  }
+}

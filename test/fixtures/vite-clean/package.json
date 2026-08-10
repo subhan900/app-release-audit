@@ -1,0 +1,11 @@
+{
+  "name": "vite-clean",
+  "version": "1.2.0",
+  "private": true,
+  "scripts": {
+    "build": "vite build"
+  },
+  "devDependencies": {
+    "vite": "8.2.1"
+  }
+}

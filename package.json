@@ -1,0 +1,59 @@
+{
+  "name": "app-release-audit",
+  "version": "0.1.0",
+  "description": "Deterministic release-readiness checks for Flutter, Vite, React, and Node applications.",
+  "keywords": [
+    "release",
+    "audit",
+    "flutter",
+    "vite",
+    "react",
+    "ci",
+    "security"
+  ],
+  "homepage": "https://github.com/subhan900/app-release-audit#readme",
+  "bugs": {
+    "url": "https://github.com/subhan900/app-release-audit/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/subhan900/app-release-audit.git"
+  },
+  "license": "MIT",
+  "author": "Subhan Ahmed",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "app-release-audit": "dist/src/bin.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
+    }
+  },
+  "files": [
+    "dist/src",
+    "release-audit.schema.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "clean": "node scripts/clean.mjs",
+    "build": "npm run clean && tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test \"dist/test/*.test.js\"",
+    "audit:fixtures": "npm run build && node dist/src/bin.js test/fixtures/vite-clean --format json",
+    "prepack": "npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "typescript": "^5.9.3"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

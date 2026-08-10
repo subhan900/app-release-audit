@@ -1,0 +1,23 @@
+name: Rule proposal
+description: Propose a deterministic check for a concrete release risk.
+title: "rule: "
+labels: [enhancement, rule]
+body:
+  - type: textarea
+    attributes:
+      label: Release risk
+      description: What can reach production, and what is the practical impact?
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Detection boundary
+      description: Which files and exact signal can be checked without network access?
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: False-positive controls
+      description: Which legitimate cases must the rule avoid?
+    validations:
+      required: true

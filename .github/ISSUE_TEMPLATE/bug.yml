@@ -1,0 +1,34 @@
+name: Bug report
+description: Report an incorrect result or CLI failure using sanitized input.
+title: "bug: "
+labels: [bug]
+body:
+  - type: checkboxes
+    attributes:
+      label: Safety check
+      options:
+        - label: I removed credentials, client data, and proprietary source from the reproduction.
+          required: true
+  - type: input
+    attributes:
+      label: Version
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: dropdown
+    attributes:
+      label: Project type
+      options: [Flutter, Vite or React, Node, Mixed repository, Other]
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Minimal reproduction
+      description: Include only the smallest sanitized files needed to reproduce the result.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
