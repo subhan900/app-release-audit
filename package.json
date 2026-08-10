@@ -44,7 +44,7 @@
     "clean": "node scripts/clean.mjs",
     "build": "npm run clean && tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "npm run build && node --test \"dist/test/*.test.js\"",
+    "test": "npm run build && node --test dist/test/audit.test.js dist/test/cli.test.js dist/test/glob.test.js",
     "audit:fixtures": "npm run build && node dist/src/bin.js test/fixtures/vite-clean --format json",
     "prepare": "npm run build",
     "prepack": "npm test"
