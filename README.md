@@ -6,7 +6,7 @@
 A deterministic release-readiness CLI for Flutter, Vite, React, and Node applications. It catches configuration mistakes that are easy to miss in review but expensive after a store submission or production deploy.
 
 ```bash
-npm install --save-dev github:subhan900/app-release-audit
+npm install --save-dev https://github.com/subhan900/app-release-audit/releases/download/v0.1.1/app-release-audit-0.1.1.tgz
 npx app-release-audit .
 ```
 
@@ -30,10 +30,10 @@ See the complete [rule reference](docs/rules.md).
 
 ## Install and run
 
-Install the current release directly from GitHub:
+Install the current immutable release archive from GitHub:
 
 ```bash
-npm install --save-dev github:subhan900/app-release-audit
+npm install --save-dev https://github.com/subhan900/app-release-audit/releases/download/v0.1.1/app-release-audit-0.1.1.tgz
 ```
 
 ```json
@@ -46,7 +46,7 @@ npm install --save-dev github:subhan900/app-release-audit
 
 Node.js 20 or newer is required. Flutter itself is not required because native project files are inspected statically.
 
-An npm registry package is planned after the first public release is verified. The GitHub installation above is the supported path today.
+An npm registry package is planned after registry authentication is configured. The versioned GitHub release archive above is the supported path today.
 
 ## Reports for people and CI
 
