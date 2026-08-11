@@ -12,6 +12,7 @@ Rules are intentionally small and framework-aware. A rule reports a finding; it 
 | `security/sensitive-file` | error | Detects environment, signing, private-key, and service-account files |
 | `security/local-endpoint` | warning | Detects localhost and emulator-only hosts in release source/config |
 | `security/insecure-http` | warning | Detects cleartext application endpoints |
+| `config/env-contract` | warning | Checks referenced environment keys against a redacted example contract and detects duplicate example keys |
 | `flutter/placeholder-identifier` | error | Detects `com.example` and `org.example` app identifiers |
 | `flutter/android-debuggable-release` | error | Detects debuggable Android release build types |
 | `flutter/android-cleartext-traffic` | warning | Detects globally enabled Android cleartext traffic |

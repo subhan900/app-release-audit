@@ -1,6 +1,6 @@
 {
   "name": "app-release-audit",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Deterministic release-readiness checks for Flutter, Vite, React, and Node applications.",
   "keywords": [
     "release",

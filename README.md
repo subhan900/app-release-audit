@@ -6,7 +6,7 @@
 A deterministic release-readiness CLI for Flutter, Vite, React, and Node applications. It catches configuration mistakes that are easy to miss in review but expensive after a store submission or production deploy.
 
 ```bash
-npm install --save-dev https://github.com/subhan900/app-release-audit/releases/download/v0.1.1/app-release-audit-0.1.1.tgz
+npm install --save-dev https://github.com/subhan900/app-release-audit/releases/download/v0.2.0/app-release-audit-0.2.0.tgz
 npx app-release-audit .
 ```
 
@@ -23,17 +23,23 @@ It checks application boundaries across web and mobile projects, including:
 - Credential-bearing files inside the scanned tree
 - Client-prefixed environment variables that are named like secrets
 - Development hosts and cleartext application endpoints
+- Environment variables referenced by code but missing from a redacted `.env.example` contract
+- Duplicate keys in `.env.example`, `.env.sample`, and `.env.template` files
 - Missing release versions, build scripts, lockfiles, CI, and security policies
 - Individual media assets above a configurable release budget
 
 See the complete [rule reference](docs/rules.md).
+
+## Environment contracts
+
+The audit checks common Node and Flutter environment access patterns, including `import.meta.env`, `process.env`, `String.fromEnvironment`, and dotenv lookups. It does not read or upload secret values. Keep only variable names and safe placeholders in `.env.example` or `.env.template`; real environment files remain release blockers.
 
 ## Install and run
 
 Install the current immutable release archive from GitHub:
 
 ```bash
-npm install --save-dev https://github.com/subhan900/app-release-audit/releases/download/v0.1.1/app-release-audit-0.1.1.tgz
+npm install --save-dev https://github.com/subhan900/app-release-audit/releases/download/v0.2.0/app-release-audit-0.2.0.tgz
 ```
 
 ```json
@@ -140,6 +146,8 @@ jobs:
       - run: npm ci
       - run: npx app-release-audit . --strict
 ```
+
+For dependency changes in pull requests, the repository also includes a GitHub Dependency Review workflow that blocks newly introduced high-severity vulnerabilities.
 
 ## Library API
 

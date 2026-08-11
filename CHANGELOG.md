@@ -2,6 +2,14 @@
 
 All notable changes are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [0.2.0] - 2026-08-11
+
+### Added
+
+- Environment contract checks for Node and Flutter projects
+- Duplicate-key detection for redacted environment example files
+- GitHub Dependency Review workflow for pull requests
+
 ## [0.1.1] - 2026-08-10
 
 ### Changed

@@ -35,6 +35,14 @@ test("A clean Vite fixture has no error-level findings", async () => {
   assert.equal(report.findings.every((finding) => finding.fingerprint.length === 20), true);
 });
 
+test("Environment contracts catch undocumented and duplicate keys", async () => {
+  const report = await audit(resolve(fixtures, "env-contract"));
+  const environmentFindings = report.findings.filter((finding) => finding.ruleId === "config/env-contract");
+
+  assert.equal(environmentFindings.some((finding) => finding.title === "Environment example key is duplicated"), true);
+  assert.equal(environmentFindings.some((finding) => finding.title === "Referenced environment key is undocumented"), true);
+});
+
 test("A baseline suppresses findings by stable fingerprint", async () => {
   const target = resolve(fixtures, "vite-risky");
   const initial = await audit(target);

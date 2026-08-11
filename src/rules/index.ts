@@ -1,5 +1,6 @@
 import type { Rule } from "../core/types.js";
 import { assetRules } from "./assets.js";
+import { environmentRules } from "./environment.js";
 import { flutterRules } from "./flutter.js";
 import { projectRules } from "./project.js";
 import { securityRules } from "./security.js";
@@ -10,5 +11,6 @@ export const rules: Rule[] = [
   ...securityRules,
   ...flutterRules,
   ...webRules,
-  ...assetRules
+  ...assetRules,
+  ...environmentRules
 ];
