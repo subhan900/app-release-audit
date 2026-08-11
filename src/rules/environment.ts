@@ -63,8 +63,9 @@ export const environmentRules: Rule[] = [
       for (const example of examples) {
         const text = await context.readText(example);
         if (text === undefined) continue;
+        const fileKeys = new Set<string>();
         for (const occurrence of parseEnvKeys(text)) {
-          if (exampleKeys.has(occurrence.key)) {
+          if (fileKeys.has(occurrence.key)) {
             findings.push({
               ruleId: "config/env-contract",
               severity: "warning",
@@ -75,6 +76,7 @@ export const environmentRules: Rule[] = [
               line: occurrence.line
             });
           }
+          fileKeys.add(occurrence.key);
           exampleKeys.add(occurrence.key);
         }
       }
